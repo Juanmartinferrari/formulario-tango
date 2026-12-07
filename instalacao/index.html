@@ -1,13 +1,474 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ff7a00'%3ET%3C/text%3E%3C/svg%3E">
-<title>Orçamento de instalação - Tango Comunicação Visual</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orçamento de instalação</title>
 <meta name="robots" content="noindex">
-<style>html,body{margin:0;height:100%;background:#0b0b0f}iframe{border:0;width:100%;height:100%;display:block}</style>
-</head><body>
-<iframe id="f" title="Orçamento de instalação" allow="geolocation; camera"></iframe>
-<script>
-var q=new URLSearchParams(location.search); q.set('form','instalacao'); if(!q.get('marca')) q.set('marca','tango');
-document.getElementById('f').src='https://script.google.com/macros/s/AKfycbwCLIBXf6us1qhj-F1BVNx2SPsZOIiWiPRf3g3U7Dn63m-AZmBky9G2csiBilsvPGg/exec?'+q.toString();
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ff7a00'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --brand: #ff2d95; --bg: #0f0f14; --card: #191922; --line: #2c2c3a; --txt: #f1f1f5; --mut: #a3a3b5; --err: #ff5470; --ok: #2bd67b; --warn: #ffc24a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 80px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  header img { max-height: 72px; max-width: 220px; }
+  .brandname { font-size: 22px; font-weight: 800; letter-spacing: .5px; color: #fff; text-shadow: 0 0 10px var(--brand), 0 0 22px var(--brand); }
+  h1 { font-size: 20px; margin: 6px 0 4px; }
+  .sub { color: var(--mut); font-size: 14px; margin: 0 0 14px; }
+  .steps { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .steps div { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+  .steps div.on { background: var(--brand); box-shadow: 0 0 8px var(--brand); }
+  .steplbl { color: var(--mut); font-size: 12px; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 17px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .q { margin: 16px 0 6px; font-weight: 700; font-size: 15px; }
+  .q:first-child { margin-top: 0; }
+  .q small { font-weight: 400; color: var(--mut); }
+  .hint { color: var(--mut); font-size: 13px; margin-top: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea {
+    width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: #11111a; color: var(--txt); font-size: 16px; font-family: inherit; }
+  input[type=date] { color-scheme: dark; min-height: 46px; }
+  input[readonly] { opacity: .75; }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .row, .row3 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 13px; color: var(--mut); margin: 10px 0 4px; }
+  .opts { display: grid; gap: 8px; }
+  .opts.g2 { grid-template-columns: 1fr 1fr; }
+  .opts.g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 520px) { .opts.g3 { grid-template-columns: 1fr; } }
+  .opt { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #11111a; cursor: pointer; color: var(--txt); text-align: left; font-size: 15px; width: 100%; font-family: inherit; }
+  .opt small { color: var(--mut); font-size: 13px; }
+  .opt.on { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
+  .opt.col { flex-direction: column; justify-content: flex-start; text-align: center; gap: 6px; padding: 14px 10px; }
+  @media (max-width: 520px) { .opt.col { flex-direction: row; text-align: left; justify-content: flex-start; } .opt.col svg { flex: 0 0 44px; } }
+  .opt.col b { font-size: 15px; }
+  .opt svg { width: 44px; height: 44px; stroke: var(--mut); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .opt.on svg { stroke: var(--brand); }
+  .warn { color: var(--warn); font-size: 13px; margin-top: 6px; }
+  .info { background: #1d2340; border: 1px solid #3b4a8f; color: #d8defa; padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 14px; }
+  .alert { background: #2e2410; border: 1px solid #7a5d1c; color: #ffe2a6; padding: 12px 14px; border-radius: 12px; margin: 10px 0; font-size: 14px; }
+  .alert b { color: #fff; }
+  .btn { display: inline-block; padding: 13px 18px; border-radius: 12px; border: 0; background: var(--brand); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; font-family: inherit; }
+  .btn.sec { background: transparent; border: 1px solid var(--line); color: var(--txt); }
+  .btn.small { padding: 7px 11px; font-size: 13px; font-weight: 600; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  .err { color: var(--err); font-size: 13px; margin-top: 4px; }
+  .errbox { background: #3a1220; border: 1px solid var(--err); color: #ffd0da; padding: 10px 12px; border-radius: 10px; margin: 10px 0; font-size: 14px; }
+  .fotos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .foto { position: relative; width: 104px; height: 104px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.7); color: #fff; font-size: 15px; cursor: pointer; line-height: 26px; padding: 0; }
+  .addfoto { width: 104px; height: 104px; border-radius: 10px; border: 2px dashed var(--mut); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--mut); font-size: 12px; text-align: center; cursor: pointer; gap: 4px; }
+  .addfoto span { font-size: 26px; line-height: 1; color: var(--txt); }
+  .addfoto input { display: none; }
+  .fotodica { display: flex; gap: 12px; align-items: center; background: #11111a; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--mut); }
+  .fotodica svg { flex: 0 0 70px; width: 70px; height: 52px; }
+  .rev table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .rev td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .rev td:first-child { color: var(--mut); width: 42%; }
+  .rev .mini { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; margin: 0 6px 6px 0; }
+  .confirm { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; cursor: pointer; font-size: 14px; }
+  .confirm.main { border-color: var(--brand); }
+  .confirm input { width: 22px; height: 22px; margin-top: 1px; flex: 0 0 22px; accent-color: var(--brand); }
+  .lgpd { color: var(--mut); font-size: 12px; margin-top: 18px; text-align: center; }
+  .ok { text-align: center; padding: 30px 10px; }
+  .ok .big { font-size: 46px; }
+  .tl { text-align: left; margin: 18px auto 0; max-width: 420px; }
+  .tl div { display: flex; gap: 10px; padding: 8px 0; font-size: 14px; color: var(--mut); }
+  .tl b { color: var(--txt); }
+  .tl i { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--line); color: #fff; font-style: normal; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .tl i.on { background: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script type="text/plain" id="appsrc">
+(function () {
+  const B = BOOT;
+  document.documentElement.style.setProperty('--brand', B.brand.cor);
+
+  const ICON = {
+    'Até 1,80 m': '<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="4"/><path d="M24 14v16M16 20h16M24 30l-6 12M24 30l6 12"/></svg>',
+    'Até 2,5 m': '<svg viewBox="0 0 48 48"><path d="M14 44L22 4M34 44L26 4M17 32h14M19 22h10M21 12h6"/></svg>',
+    'Acima de 2,5 m': '<svg viewBox="0 0 48 48"><path d="M8 44V4M40 44V4M8 16h32M8 30h32M8 44h32M8 16l32 14M40 16L8 30"/></svg>'
+  };
+  const FOTO_DICA = '<svg viewBox="0 0 70 52" fill="none" stroke="#a3a3b5" stroke-width="1.6"><rect x="1" y="1" width="68" height="50" rx="4"/>' +
+    '<rect x="18" y="10" width="34" height="18" rx="2" stroke-dasharray="3 2"/><rect x="50" y="36" width="8" height="10" rx="1.5" stroke="#ffc24a"/>' +
+    '<circle cx="52.5" cy="41" r=".9" fill="#ffc24a"/><circle cx="55.5" cy="41" r=".9" fill="#ffc24a"/></svg>';
+  const STEP_NAMES = ['Contato e local', 'Painéis', 'Agendamento', 'Revisão'];
+
+  const newPainel = () => ({ identificacao: '', superficie: '', ripaEspaco: '', altura: '', medida: '', obs: '', fotos: [] });
+  const emptyEnd = () => ({ cep: '', logradouro: '', numero: '', complemento: '', bairro: '', cidade: '', uf: '' });
+  const DRAFT_KEY = 'instal_' + (B.linkId || (B.marca + '_' + (B.orc || 'semorc')));
+  const FIXO = !!B.linkId;
+
+  let S = {
+    step: 1, orc: B.orc,
+    contato: { nome: '', whatsapp: '', email: '' },
+    local: { end: emptyEnd(), tipo: '', tipoOutro: '', respNome: '', respTel: '' },
+    paineis: [newPainel()],
+    agenda: { data: '', dataAlt: '', horario: '', obs: '' },
+    cienteTomada: false, confirmado: false
+  };
+  let errors = {}, topError = B.linkInvalido ? 'Este link não é mais válido. Peça um novo link à nossa equipe pelo WhatsApp.' : '', sending = false, result = null, cepMsg = '';
+
+  try { const d = localStorage.getItem(DRAFT_KEY); if (d) { const p = JSON.parse(d); p.confirmado = false; p.step = Math.min(p.step || 1, 2); S = Object.assign(S, p); S.paineis.forEach(x => x.fotos = []); } } catch (e) {}
+  if (FIXO) { S.orc = B.orc; if (B.whatsappFixo) S.contato.whatsapp = B.whatsappFixo; }
+  function saveDraft() { try { const c = JSON.parse(JSON.stringify(S)); c.paineis.forEach(n => n.fotos = []); localStorage.setItem(DRAFT_KEY, JSON.stringify(c)); } catch (e) {} }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+
+  const app = document.getElementById('app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const digits = s => String(s || '').replace(/\D/g, '');
+  const filled = s => String(s == null ? '' : s).trim().length > 0;
+  const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());
+  function maskTel(v) { const d = digits(v).slice(0, 11); return d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, '($1) $2-$3').replace(/-$/, ''); }
+  function maskCep(v) { return digits(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'); }
+  function addDays(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  function dataBr(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return ''; const dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    return m[3] + '/' + m[2] + '/' + m[1] + ' (' + dias[new Date(iso + 'T12:00:00').getDay()] + ')'; }
+  const MIN_DATA = addDays(B.hoje, 1);
+
+  /* ---------- validação ---------- */
+  function vStep1() {
+    const e = {}, c = S.contato, l = S.local, en = l.end;
+    if (!filled(c.nome)) e.nome = 'Informe seu nome.';
+    if (digits(c.whatsapp).length < 10) e.wa = 'Informe o WhatsApp com DDD.';
+    if (!isEmail(c.email)) e.em = 'E-mail inválido.';
+    if (digits(en.cep).length !== 8) e.cep = 'CEP inválido.';
+    if (!filled(en.logradouro)) e.log = 'Informe a rua.';
+    if (!filled(en.numero)) e.num = 'Informe o número (ou S/N).';
+    if (!filled(en.cidade)) e.cid = 'Informe a cidade.';
+    if (!/^[A-Za-z]{2}$/.test(en.uf || '')) e.uf = 'UF.';
+    if (!l.tipo) e.tipo = 'Escolha o tipo de local.';
+    if (l.tipo === 'Outro' && !filled(l.tipoOutro)) e.tipoOutro = 'Informe qual é o local.';
+    return e;
+  }
+  function vStep2() {
+    const e = {};
+    S.paineis.forEach((p, i) => {
+      if (S.paineis.length > 1 && !filled(p.identificacao)) e['p' + i + 'id'] = 'Identifique qual é este painel.';
+      if (!p.superficie) e['p' + i + 'sup'] = 'Escolha a superfície.';
+      if (p.superficie === 'Madeira ripada' && !filled(p.ripaEspaco)) e['p' + i + 'ripa'] = 'Informe o espaço entre as ripas.';
+      if (!p.altura) e['p' + i + 'alt'] = 'Escolha a altura.';
+      if (!p.fotos.length) e['p' + i + 'foto'] = 'Envie pelo menos uma foto do local.';
+    });
+    return e;
+  }
+  function vStep3() {
+    const e = {}, a = S.agenda;
+    if (!a.data) e.data = 'Escolha a data desejada.'; else if (a.data < MIN_DATA) e.data = 'Escolha uma data a partir de amanhã.';
+    if (a.dataAlt && a.dataAlt < MIN_DATA) e.dataAlt = 'Escolha uma data a partir de amanhã.';
+    if (!a.horario) e.hor = 'Escolha o horário.';
+    if (!S.cienteTomada) e.tomada = 'Confirme que está ciente para continuar.';
+    return e;
+  }
+
+  /* ---------- render ---------- */
+  const errHtml = k => errors[k] ? '<div class="err">' + esc(errors[k]) + '</div>' : '';
+  const opt = (act, val, on, label, small, extra) => '<button type="button" class="opt' + (on ? ' on' : '') + (extra || '') + '" data-act="' + act + '" data-v="' + esc(val) + '"' + '>' + label + (small ? '<small>' + esc(small) + '</small>' : '') + '</button>';
+
+  function header() {
+    const logo = B.brand.logo ? '<img src="' + esc(B.brand.logo) + '" alt="' + esc(B.brand.nome) + '">' : '<div class="brandname">' + esc(B.brand.nome) + '</div>';
+    if (result) return '<header>' + logo + '</header>';
+    return '<header>' + logo + '</header><div class="steps">' + [1, 2, 3, 4].map(i => '<div class="' + (S.step >= i ? 'on' : '') + '"></div>').join('') +
+      '</div><div class="steplbl">Etapa ' + S.step + ' de 4 · ' + STEP_NAMES[S.step - 1] + '</div>';
+  }
+
+  function render() {
+    if (result) return renderOk();
+    let h = header();
+    if (topError) h += '<div class="errbox">' + esc(topError) + '</div>';
+    h += [null, renderStep1, renderStep2, renderStep3, renderStep4][S.step]();
+    h += '<div class="lgpd">Usaremos estes dados apenas para orçar e executar a instalação (Lei 13.709/2018).</div>';
+    app.innerHTML = h;
+    bind();
+  }
+
+  function renderStep1() {
+    const c = S.contato, l = S.local, en = l.end;
+    let h = '<h1>Orçamento de instalação</h1><p class="sub">Responda em poucos minutos. Suas respostas vão direto para a nossa equipe de instalação, que retorna com o valor e a confirmação da data em até <b>' + esc(B.prazoRetorno) + '</b>.</p>';
+    if (S.orc || B.cliente) h += '<div class="info">' + (B.cliente ? 'Cliente: <b>' + esc(B.cliente) + '</b>' : '') + (S.orc && B.cliente ? ' · ' : '') + (S.orc ? 'Orçamento nº <b>' + esc(S.orc) + '</b>' : '') + '</div>';
+    h += '<div class="card"><h2>Seu contato</h2>' +
+      '<label class="f">Nome *</label><input type="text" data-k="contato.nome" value="' + esc(c.nome) + '" autocomplete="name">' + errHtml('nome') +
+      '<div class="row"><div><label class="f">WhatsApp *</label><input type="tel" data-k="contato.whatsapp" value="' + esc(c.whatsapp) + '" placeholder="(11) 90000-0000"' + (FIXO && B.whatsappFixo ? ' readonly' : '') + '>' + errHtml('wa') + '</div>' +
+      '<div><label class="f">E-mail *</label><input type="email" data-k="contato.email" value="' + esc(c.email) + '" autocomplete="email">' + errHtml('em') + '</div></div>' +
+      '<div class="hint">Você recebe neste e-mail uma cópia da solicitação.</div></div>';
+
+    h += '<div class="card"><h2>Endereço da instalação</h2>' +
+      '<div class="row"><div><label class="f">CEP *</label><input type="tel" inputmode="numeric" data-k="local.end.cep" value="' + esc(en.cep) + '" placeholder="00000-000">' + errHtml('cep') + '</div><div class="hint" id="cepmsg" style="align-self:end;padding-bottom:12px">' + esc(cepMsg) + '</div></div>' +
+      '<label class="f">Rua *</label><input type="text" data-k="local.end.logradouro" value="' + esc(en.logradouro) + '">' + errHtml('log') +
+      '<div class="row"><div><label class="f">Número *</label><input type="text" data-k="local.end.numero" value="' + esc(en.numero) + '">' + errHtml('num') + '</div>' +
+      '<div><label class="f">Complemento <small>(apto, loja, piso)</small></label><input type="text" data-k="local.end.complemento" value="' + esc(en.complemento) + '"></div></div>' +
+      '<div class="row3"><div><label class="f">Bairro</label><input type="text" data-k="local.end.bairro" value="' + esc(en.bairro) + '"></div>' +
+      '<div><label class="f">Cidade *</label><input type="text" data-k="local.end.cidade" value="' + esc(en.cidade) + '">' + errHtml('cid') + '</div>' +
+      '<div><label class="f">UF *</label><input type="text" maxlength="2" data-k="local.end.uf" value="' + esc(en.uf) + '">' + errHtml('uf') + '</div></div></div>';
+
+    h += '<div class="card"><h2>Tipo de local</h2><div class="opts g2">' +
+      B.tiposLocal.map(t => opt('tipo', t, l.tipo === t, '<span>' + esc(t) + '</span>')).join('') + '</div>' + errHtml('tipo');
+    if (l.tipo === 'Outro') h += '<label class="f">Qual? *</label><input type="text" data-k="local.tipoOutro" value="' + esc(l.tipoOutro) + '" placeholder="Ex.: escritório, salão de festas, restaurante">' + errHtml('tipoOutro');
+    if (l.tipo === 'Apartamento' || l.tipo === 'Loja em shopping')
+      h += '<div class="alert">' + (l.tipo === 'Apartamento' ? 'Condomínios' : 'Shoppings') + ' costumam exigir <b>cadastro prévio dos instaladores</b> e têm horários próprios para serviços. Se puder, informe abaixo o contato da ' + (l.tipo === 'Apartamento' ? 'portaria ou administração' : 'administração do shopping') + '.</div>';
+    h += '<div class="q">Quem recebe a equipe no local? <small>(opcional, se não for você)</small></div>' +
+      '<div class="row"><div><input type="text" data-k="local.respNome" value="' + esc(l.respNome) + '" placeholder="Nome"></div>' +
+      '<div><input type="tel" data-k="local.respTel" value="' + esc(l.respTel) + '" placeholder="Telefone"></div></div></div>';
+    h += '<div class="actions"><span></span><button class="btn" data-act="next">Continuar</button></div>';
+    return h;
+  }
+
+  function renderStep2() {
+    let h = '<h1>Onde cada painel será instalado</h1><p class="sub">Se forem vários painéis em lugares diferentes, adicione um bloco para cada.</p>';
+    S.paineis.forEach((p, i) => { h += renderPainel(p, i); });
+    if (S.paineis.length < B.maxPaineis) h += '<button class="btn sec" style="width:100%" data-act="addPainel">+ Adicionar outro painel</button>';
+    h += '<div class="actions"><button class="btn sec" data-act="back">Voltar</button><button class="btn" data-act="next">Continuar</button></div>';
+    return h;
+  }
+
+  function renderPainel(p, i) {
+    const multi = S.paineis.length > 1;
+    let h = '<div class="card" id="painel' + i + '"><h2><span>Painel ' + (i + 1) + (p.identificacao ? ': ' + esc(p.identificacao) : '') + '</span>' +
+      (multi ? '<button class="btn sec small" data-act="rmPainel" data-i="' + i + '">Remover</button>' : '') + '</h2>';
+    if (multi) h += '<div class="q">Qual é este painel? *</div><input type="text" data-p="' + i + '" data-f="identificacao" value="' + esc(p.identificacao) + '" placeholder="Ex.: logo da recepção, frase da vitrine">' + errHtml('p' + i + 'id');
+
+    h += '<div class="q">Superfície onde o painel será instalado *</div><div class="opts">' +
+      Object.keys(B.superficies).map(s => '<button type="button" class="opt' + (p.superficie === s ? ' on' : '') + '" data-act="sup" data-i="' + i + '" data-v="' + esc(s) + '"><span>' + esc(s) + '</span><small>' + esc(B.superficies[s]) + '</small></button>').join('') + '</div>' + errHtml('p' + i + 'sup');
+    if (p.superficie === 'Madeira ripada') h += '<label class="f">Espaço entre as ripas (cm) *</label><input type="text" inputmode="decimal" data-p="' + i + '" data-f="ripaEspaco" value="' + esc(p.ripaEspaco) + '" placeholder="Ex.: 2 cm">' + errHtml('p' + i + 'ripa');
+
+    h += '<div class="q">Altura da instalação *<br><small>Medida do chão até a parte de cima do painel.</small></div><div class="opts g3">' +
+      Object.keys(B.alturas).map(a => '<button type="button" class="opt col' + (p.altura === a ? ' on' : '') + '" data-act="alt" data-i="' + i + '" data-v="' + esc(a) + '">' + ICON[a] + '<span><b>' + esc(a) + '</b><br><small>' + esc(B.alturas[a]) + '</small></span></button>').join('') + '</div>' + errHtml('p' + i + 'alt');
+    if (p.altura === 'Acima de 2,5 m') h += '<div class="warn">Instalações acima de 2,5 m precisam de andaime, o que pode alterar o valor e o prazo.</div>';
+
+    h += '<div class="q">Fotos do local * <small>(até ' + B.maxFotos + ')</small></div>' +
+      '<div class="fotodica">' + FOTO_DICA + '<span>Tire a foto <b style="color:var(--txt)">de frente</b> para a parede ou local, mostrando a área inteira e <b style="color:var(--warn)">onde fica a tomada</b>.</span></div>' +
+      '<div class="fotos">' + p.fotos.map((f, k) => '<div class="foto"><img src="data:' + f.mimeType + ';base64,' + f.base64 + '" alt="Foto ' + (k + 1) + '"><button type="button" data-act="rmFoto" data-i="' + i + '" data-v="' + k + '" aria-label="Remover foto">×</button></div>').join('') +
+      (p.fotos.length < B.maxFotos ? '<label class="addfoto"><span>+</span>Adicionar foto<input type="file" accept="image/*" multiple data-foto="' + i + '"></label>' : '') + '</div>' + errHtml('p' + i + 'foto');
+
+    h += '<div class="row"><div><label class="f">Medida aproximada do painel <small>(opcional)</small></label><input type="text" data-p="' + i + '" data-f="medida" value="' + esc(p.medida) + '" placeholder="Ex.: 100 x 50 cm"></div><div></div></div>';
+    h += '<label class="f">Observações sobre este local <small>(opcional)</small></label><textarea data-p="' + i + '" data-f="obs" placeholder="Ex.: parede com azulejo, acesso por escada estreita">' + esc(p.obs) + '</textarea>';
+    return h + '</div>';
+  }
+
+  function renderStep3() {
+    const a = S.agenda;
+    let h = '<h1>Quando você gostaria da instalação?</h1><p class="sub">A data é confirmada pela equipe junto com o orçamento.</p>';
+    h += '<div class="card"><div class="row"><div><label class="f">Data desejada *</label><input type="date" data-k="agenda.data" min="' + MIN_DATA + '" value="' + esc(a.data) + '">' + errHtml('data') +
+      (a.data ? '<div class="hint">' + esc(dataBr(a.data)) + '</div>' : '') + '</div>' +
+      '<div><label class="f">Data alternativa <small>(opcional)</small></label><input type="date" data-k="agenda.dataAlt" min="' + MIN_DATA + '" value="' + esc(a.dataAlt) + '">' + errHtml('dataAlt') +
+      (a.dataAlt ? '<div class="hint">' + esc(dataBr(a.dataAlt)) + '</div>' : '') + '</div></div>';
+    h += '<div class="q">Horário *</div><div class="opts g2">' +
+      Object.keys(B.horarios).map(k => opt('hor', k, a.horario === k, '<span><b>' + esc(k) + '</b><br><small>' + esc(B.horarios[k]) + '</small></span>')).join('') + '</div>' + errHtml('hor');
+    h += '<label class="f">Observações gerais <small>(opcional)</small></label><textarea data-k="agenda.obs" placeholder="Ex.: só podemos receber depois das 14h; estacionamento no subsolo">' + esc(a.obs) + '</textarea></div>';
+
+    h += '<div class="alert"><b>Importante sobre a parte elétrica</b><br>A tomada precisa estar <b>instalada e funcionando</b> até a data da instalação. Nossa equipe não faz serviços na rede elétrica (instalação de tomadas, fiação ou disjuntores).</div>';
+    h += '<label class="confirm"><input type="checkbox" data-act="tomada"' + (S.cienteTomada ? ' checked' : '') + '><span>' + esc(B.textoTomada) + '</span></label>' + errHtml('tomada');
+    h += '<div class="actions"><button class="btn sec" data-act="back">Voltar</button><button class="btn" data-act="next">Revisar</button></div>';
+    return h;
+  }
+
+  function endTxt(e) { return [e.logradouro + ', ' + e.numero + (e.complemento ? ' - ' + e.complemento : ''), e.bairro, e.cidade + '/' + e.uf, 'CEP ' + e.cep].filter(x => x.trim()).join(', '); }
+
+  function renderStep4() {
+    const c = S.contato, l = S.local, a = S.agenda;
+    const tr = (k, v) => '<tr><td>' + esc(k) + '</td><td>' + v + '</td></tr>';
+    const edit = s => '<button class="btn sec small" data-act="goto" data-v="' + s + '">Corrigir</button>';
+    let h = '<h1>Revise antes de enviar</h1><p class="sub">Confira com atenção. Essas informações vão para a equipe de instalação montar o orçamento.</p>';
+    h += '<div class="card rev"><h2><span>Contato e local</span>' + edit(1) + '</h2><table>' +
+      (S.orc ? tr('Orçamento', esc(S.orc)) : '') + tr('Nome', esc(c.nome)) + tr('WhatsApp', esc(c.whatsapp)) + tr('E-mail', esc(c.email)) +
+      tr('Endereço', esc(endTxt(l.end))) + tr('Tipo de local', esc(l.tipo === 'Outro' ? 'Outro: ' + l.tipoOutro : l.tipo)) +
+      (l.respNome || l.respTel ? tr('Recebe a equipe', esc([l.respNome, l.respTel].filter(Boolean).join(' · '))) : '') + '</table></div>';
+    S.paineis.forEach((p, i) => {
+      h += '<div class="card rev"><h2><span>Painel ' + (i + 1) + (p.identificacao ? ': ' + esc(p.identificacao) : '') + '</span>' + edit(2) + '</h2><table>' +
+        tr('Superfície', esc(p.superficie) + '<br><small style="color:var(--mut)">' + esc(B.superficies[p.superficie]) + (p.superficie === 'Madeira ripada' ? ' · ripas a ' + esc(p.ripaEspaco) : '') + '</small>') +
+        tr('Altura', esc(p.altura) + ' <small style="color:var(--mut)">(' + esc(B.alturas[p.altura]) + ')</small>') +
+        (p.medida ? tr('Medida aproximada', esc(p.medida)) : '') +
+        tr('Fotos', p.fotos.map(f => '<img class="mini" src="data:' + f.mimeType + ';base64,' + f.base64 + '">').join('')) +
+        (p.obs ? tr('Observações', esc(p.obs)) : '') + '</table></div>';
+    });
+    h += '<div class="card rev"><h2><span>Agendamento</span>' + edit(3) + '</h2><table>' +
+      tr('Data desejada', esc(dataBr(a.data))) + (a.dataAlt ? tr('Data alternativa', esc(dataBr(a.dataAlt))) : '') +
+      tr('Horário', esc(a.horario)) + (a.obs ? tr('Observações', esc(a.obs)) : '') + tr('Tomada', 'Ciente ✓') + '</table></div>';
+    h += '<label class="confirm main"><input type="checkbox" data-act="confirm"' + (S.confirmado ? ' checked' : '') + '><span>' + esc(B.textoConfirmacao) + '</span></label>';
+    h += '<div class="actions"><button class="btn sec" data-act="back">Voltar</button><button class="btn" data-act="send"' + (!S.confirmado || sending ? ' disabled' : '') + '>' + (sending ? 'Enviando...' : 'Enviar solicitação') + '</button></div>';
+    return h;
+  }
+
+  function renderOk() {
+    app.innerHTML = header() + '<div class="card ok"><div class="big">✅</div><h1>Solicitação enviada!</h1>' +
+      '<p>Protocolo <b>' + esc(result.protocolo) + '</b><br><span class="sub">' + esc(result.dataHora) + '</span></p>' +
+      '<p class="sub">Enviamos uma cópia para <b>' + esc(result.email) + '</b>. Se não encontrar, olhe a caixa de spam.</p>' +
+      '<div class="tl"><div><i class="on">✓</i><span><b>Recebido</b><br>Suas respostas e fotos chegaram à equipe.</span></div>' +
+      '<div><i>2</i><span><b>Análise da equipe de instalação</b><br>Verificamos o local, a altura e a disponibilidade da data.</span></div>' +
+      '<div><i>3</i><span><b>Orçamento e confirmação da data</b><br>Retornamos pelo WhatsApp em até ' + esc(result.prazo) + '.</span></div></div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- eventos ---------- */
+  function setPath(obj, path, val) { const p = path.split('.'); let o = obj; for (let i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = val; }
+
+  function bind() {
+    app.querySelectorAll('[data-k]').forEach(el => el.addEventListener(el.type === 'date' ? 'change' : 'input', () => {
+      const k = el.dataset.k;
+      if (k === 'contato.whatsapp' || k === 'local.respTel') el.value = maskTel(el.value);
+      if (k === 'local.end.cep') el.value = maskCep(el.value);
+      if (k === 'local.end.uf') el.value = el.value.toUpperCase();
+      setPath(S, k, el.value); saveDraft();
+      if (k === 'local.end.cep' && digits(el.value).length === 8) buscaCep(el.value);
+      if (el.type === 'date') { const y = window.scrollY; render(); window.scrollTo(0, y); }
+    }));
+    app.querySelectorAll('[data-p]').forEach(el => el.addEventListener('input', () => { S.paineis[+el.dataset.p][el.dataset.f] = el.value; saveDraft(); }));
+    app.querySelectorAll('[data-foto]').forEach(el => el.addEventListener('change', () => { if (el.files.length) loadFotos(+el.dataset.foto, Array.from(el.files)); }));
+    app.querySelectorAll('[data-act]').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'click', ev => { if (el.type !== 'checkbox') ev.preventDefault(); act(el); }));
+  }
+
+  const VALID = [null, vStep1, vStep2, vStep3];
+  function act(el) {
+    const a = el.dataset.act, i = +el.dataset.i, v = el.dataset.v, p = S.paineis[i];
+    topError = '';
+    switch (a) {
+      case 'tipo': S.local.tipo = v; delete errors.tipo; break;
+      case 'sup': p.superficie = v; delete errors['p' + i + 'sup']; break;
+      case 'alt': p.altura = v; delete errors['p' + i + 'alt']; break;
+      case 'hor': S.agenda.horario = v; delete errors.hor; break;
+      case 'rmFoto': p.fotos.splice(+v, 1); break;
+      case 'tomada': S.cienteTomada = el.checked; delete errors.tomada; break;
+      case 'confirm': S.confirmado = el.checked; break;
+      case 'addPainel': S.paineis.push(newPainel()); errors = {}; saveDraft(); render(); scrollToEl('painel' + (S.paineis.length - 1)); return;
+      case 'rmPainel': if (!(p.superficie || p.altura || p.fotos.length || p.identificacao) || window.confirm('Remover o Painel ' + (i + 1) + '?')) S.paineis.splice(i, 1); errors = {}; break;
+      case 'next': {
+        errors = VALID[S.step]();
+        if (Object.keys(errors).length) { topError = 'Faltam algumas informações. Veja os campos em vermelho.'; render(); scrollFirstErr(); return; }
+        S.step++; S.confirmado = false; errors = {}; saveDraft(); render(); window.scrollTo(0, 0); return;
+      }
+      case 'back': S.step = Math.max(1, S.step - 1); errors = {}; saveDraft(); render(); window.scrollTo(0, 0); return;
+      case 'goto': S.step = +v; errors = {}; saveDraft(); render(); window.scrollTo(0, 0); return;
+      case 'send': return send();
+    }
+    saveDraft();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  function scrollToEl(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function scrollFirstErr() { const el = app.querySelector('.err'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  // Busca o CEP direto no navegador (ViaCEP); se falhar, tenta pelo servidor (Apps Script).
+  function buscaCep(cep) {
+    const d = digits(cep);
+    cepMsg = 'Buscando endereço...'; refreshCepMsg();
+    const apply = r => {
+      if (digits(S.local.end.cep) !== d) return; // o cliente já mudou o CEP
+      if (!r || !r.ok) { cepMsg = 'CEP não encontrado. Confira o número ou preencha o endereço manualmente.'; refreshCepMsg(); return; }
+      const en = S.local.end;
+      en.logradouro = r.logradouro || en.logradouro; en.bairro = r.bairro || en.bairro; en.cidade = r.cidade || en.cidade; en.uf = r.uf || en.uf;
+      ['log', 'cid', 'uf', 'cep'].forEach(k => delete errors[k]);
+      cepMsg = '';
+      saveDraft(); const y = window.scrollY; render(); window.scrollTo(0, y);
+      const num = app.querySelector('[data-k="local.end.numero"]'); if (num && !en.numero) num.focus();
+    };
+    const viaServidor = () => {
+      try {
+        google.script.run.withSuccessHandler(apply)
+          .withFailureHandler(() => { cepMsg = 'Não foi possível buscar o CEP agora. Preencha o endereço manualmente.'; refreshCepMsg(); })
+          .lookupCep(d);
+      } catch (e) { cepMsg = 'Não foi possível buscar o CEP agora. Preencha o endereço manualmente.'; refreshCepMsg(); }
+    };
+    fetch('https://viacep.com.br/ws/' + d + '/json/')
+      .then(res => { if (!res.ok) throw new Error('http'); return res.json(); })
+      .then(j => apply(j.erro ? { ok: false } : { ok: true, logradouro: j.logradouro, bairro: j.bairro, cidade: j.localidade, uf: j.uf }))
+      .catch(viaServidor);
+  }
+  function refreshCepMsg() { const el = document.getElementById('cepmsg'); if (el) el.textContent = cepMsg; }
+
+  function loadFotos(i, files) {
+    const room = B.maxFotos - S.paineis[i].fotos.length;
+    files.slice(0, room).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 1600, sc = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const data = c.toDataURL('image/jpeg', 0.82);
+          if (S.paineis[i].fotos.length < B.maxFotos) S.paineis[i].fotos.push({ mimeType: 'image/jpeg', base64: data.split(',')[1] });
+          delete errors['p' + i + 'foto'];
+          const y = window.scrollY; render(); window.scrollTo(0, y);
+        };
+        img.onerror = () => { topError = 'Não foi possível ler uma das imagens. Tente outra foto.'; render(); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    if (files.length > room) { topError = 'Limite de ' + B.maxFotos + ' fotos por painel.'; }
+  }
+
+  function send() {
+    if (!S.confirmado || sending) return;
+    for (let s = 1; s <= 3; s++) {
+      const e = VALID[s]();
+      if (Object.keys(e).length) { errors = e; S.step = s; topError = 'Faltam algumas informações.'; render(); scrollFirstErr(); return; }
+    }
+    sending = true; render();
+    const payload = {
+      marca: B.marca, orc: S.orc, cliente: B.cliente, linkId: B.linkId, confirmado: true, cienteTomada: S.cienteTomada,
+      contato: { nome: S.contato.nome.trim(), whatsapp: S.contato.whatsapp, email: S.contato.email.trim() },
+      local: { end: S.local.end, tipo: S.local.tipo, tipoOutro: S.local.tipoOutro.trim(), respNome: S.local.respNome.trim(), respTel: S.local.respTel },
+      paineis: S.paineis.map(p => ({ identificacao: p.identificacao.trim(), superficie: p.superficie, ripaEspaco: p.ripaEspaco.trim(), altura: p.altura,
+        medida: p.medida.trim(), obs: p.obs.trim(), fotos: p.fotos })),
+      agenda: { data: S.agenda.data, dataAlt: S.agenda.dataAlt, horario: S.agenda.horario, obs: S.agenda.obs.trim() }
+    };
+    google.script.run.withSuccessHandler(r => { sending = false; result = r; clearDraft(); render(); })
+      .withFailureHandler(err => { sending = false; topError = 'Não foi possível enviar: ' + (err && err.message ? err.message : 'tente novamente.'); render(); window.scrollTo(0, 0); })
+      .submitInstalacao(payload);
+  }
+
+  render();
+})();
 </script>
-</body></html>
+<script>
+window.API_URL = 'https://script.google.com/macros/s/AKfycbwCLIBXf6us1qhj-F1BVNx2SPsZOIiWiPRf3g3U7Dn63m-AZmBky9G2csiBilsvPGg/exec';
+(function () {
+  function R() { this.s = null; this.f = null; }
+  R.prototype.withSuccessHandler = function (s) { this.s = s; return this; };
+  R.prototype.withFailureHandler = function (f) { this.f = f; return this; };
+  function api(fn, args, ok, fail) {
+    fetch(window.API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) { ok && ok(j.result); } else { fail && fail(new Error(j.error)); } })
+      .catch(function () { fail && fail(new Error('Falha de conexão. Verifique sua internet e tente de novo.')); });
+  }
+  ['lookupCep', 'submitInstalacao'].forEach(function (fn) {
+    R.prototype[fn] = function () { api(fn, Array.prototype.slice.call(arguments), this.s, this.f); };
+  });
+  window.google = { script: {} };
+  Object.defineProperty(window.google.script, 'run', { get: function () { return new R(); } });
+  var INST = {"tiposLocal": ["Casa", "Apartamento", "Loja de rua", "Loja em shopping", "Outro"], "alturas": {"Até 1,80 m": "Altura de uma pessoa", "Até 2,5 m": "Com escada", "Acima de 2,5 m": "Precisa de andaime"}, "superficies": {"Parede de alvenaria": "Bloco ou tijolo · parafusado", "Parede de drywall": "Gesso acartonado · parafusado", "Madeira lisa": "Parafusado", "Madeira ripada": "Parafusado", "Grade": "Amarrado com abraçadeira de nylon", "Jardim vertical": "Pendurado com fio de nylon", "Vitrine": "Pendurado com fio de nylon"}, "horarios": {"Comercial": "Durante o horário comercial", "Noturno": "Fora do horário comercial (ex.: loja fechada)"}, "prazoRetorno": "2 dias úteis", "maxPaineis": 10, "maxFotos": 3, "textoTomada": "Estou ciente de que a tomada precisa estar instalada e funcionando até a data da instalação, e de que a equipe não faz serviços na rede elétrica (tomadas, fiação ou disjuntores).", "textoConfirmacao": "Revisei e confirmo que estas informações estão corretas. Elas serão usadas pela equipe de instalação para montar o orçamento."};
+  var q = new URLSearchParams(location.search);
+  var marca = (q.get('marca') || 'tango').toLowerCase();
+  var clip = function (v, n) { return String(v || '').trim().slice(0, n); };
+  var hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  var app = document.getElementById('app');
+  app.innerHTML = '<p style="text-align:center;color:#a3a3b5;padding:60px 0">Carregando...</p>';
+  fetch(window.API_URL + '?api=1&marca=' + encodeURIComponent(marca), { credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (b) {
+      var br = b.brand || {};
+      window.BOOT = Object.assign({}, INST, {
+        marca: b.marca || marca,
+        brand: { key: br.key, nome: br.nome, site: br.site, cor: br.cor, telefone: br.telefone, logo: br.logo || '' },
+        orc: clip(q.get('orc'), 30), cliente: clip(q.get('cliente'), 120),
+        linkId: '', whatsappFixo: '', linkInvalido: false, hoje: hoje
+      });
+      app.innerHTML = '';
+      var sc = document.createElement('script');
+      sc.text = 'var BOOT = window.BOOT;\n' + document.getElementById('appsrc').textContent;
+      document.body.appendChild(sc);
+    })
+    .catch(function () { app.innerHTML = '<p style="color:#ff8;padding:30px;text-align:center;font-family:Arial">Não foi possível carregar o formulário. Atualize a página.</p>'; });
+})();
+</script>
+
+</body>
+</html>
